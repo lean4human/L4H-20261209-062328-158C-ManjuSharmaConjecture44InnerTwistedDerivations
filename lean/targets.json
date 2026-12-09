@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-062328-158C-ManjuSharmaConjecture44InnerTwistedDerivations",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Under the assumptions below, Manju and Sharma conjecture that the following three assertions hold for every choice of the data.\n\n1. $D$ is inner if and only if $p^{-e_1}\\operatorname{adj}(A)C\\in\\mathbb{Z}^{N}$.\n2. If $p^{e_1}\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.\n3. If $p\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.\n\nHere $\\operatorname{adj}(A)$ is the classical adjugate, and the first test uses the literal printed denominator $p^{e_1}$.",
+          "title": "Manju–Sharma Conjecture 4.4 on inner twisted derivations in prime-power cyclotomic integer rings",
+          "value": "The conjecture asks whether the printed adjugate expression in the coordinates of a single generator value characterizes innerness over the cyclotomic integer ring."
+        },
+        "zh": {
+          "statement": "在以下假设下，Manju 和 Sharma 猜想每组满足条件的数据均具有下列三条性质。\n\n1. $D$ 是内扭导子，当且仅当 $p^{-e_1}\\operatorname{adj}(A)C\\in\\mathbb{Z}^{N}$。\n2. 如果每个 $0\\le i<N$ 均满足 $p^{e_1}\\mid c_i$，则 $D$ 是内扭导子。\n3. 如果每个 $0\\le i<N$ 均满足 $p\\mid c_i$，则 $D$ 是内扭导子。\n\n这里 $\\operatorname{adj}(A)$ 为经典伴随矩阵，第一条判据的分母按原文取 $p^{e_1}$。",
+          "title": "Manju–Sharma 关于素数幂分圆整数环中内扭导子的猜想 4.4",
+          "value": "猜想考察能否用生成元处导子取值的坐标，通过原文的伴随矩阵公式判定它在分圆整数环上是否为内扭导子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Praveen Manju",
+          "Rajendra Kumar Sharma"
+        ],
+        "locator": "arXiv:2412.03507v2, §4.2, Conjecture 4.4 and the hypotheses of Conjecture 4.3 (p. 20). See §4 (p. 12) for the matrix and Definition 2.1 (p. 3) for innerness.",
+        "path": "README.md",
+        "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed Conjecture 4.4. Their Lemma 2.12 reduces integral innerness to the equation on the generator. TrureTuring formally refutes the full printed conjecture through the biconditional in D5.S3.Arith.TwistedDerivations.ManjuSharmaConjectureFourFour.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "18e52acadc4888bc22ecd040b113532493ec45ab",
+        "sha256": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76"
+      },
+      "state": "preparing",
+      "target_digest": "17db4c83fee367a7349d0323916019d000547a409223d58f1e6e86ec26f47ad1"
+    }
+  }
 }
