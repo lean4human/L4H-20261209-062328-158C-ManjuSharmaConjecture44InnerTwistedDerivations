@@ -24,6 +24,30 @@
           "value": "猜想考察能否用生成元处导子取值的坐标，通过原文的伴随矩阵公式判定它在分圆整数环上是否为内扭导子。"
         }
       },
+      "review": {
+        "boundary_cases": "The conductor bound excludes k=0, and k=1 is explicitly excluded. The source includes p=2 and positive ordered differences. The test at e=0 divides by one, and the prime-divisibility condition still uses p.",
+        "correspondence": {
+          "conclusion": "The conjunction asserts innerness iff the coordinate vector p^(−e) adj(A) C is integral, innerness if every coordinate of C is divisible by p^e, and innerness if every coordinate of C is divisible by p.",
+          "correspondence": "The canonical integral basis realizes the field and root data. Every permitted PowerBasis has the stated powers. Multiplication columns and coordinate extraction give the source A and C, and the rational vector equals an integer vector coordinatewise exactly when the printed test holds.",
+          "definitions": "Use the integer ring of the cyclotomic field and the ordered integral powers of its primitive root. A represents multiplication by τ(ζ)−σ(ζ), C represents D(ζ), and innerness requires a single algebraic integer witness for the all-input equation.",
+          "hypotheses": "For every prime p and k ≠ 1 with n=p^k≥3, choose the primitive root and distinct integer-algebra endomorphisms with unit representatives u,v below n. Require v−u=p^e m with m positive and prime to p. D obeys the twisted Leibniz law and is integer-linear.",
+          "reviewer": "site-review-AccV09x22mvaRCvEJ7NiKCAYVrvp5cRV5hfoyM2cRrI",
+          "scope": "The registration is Conjecture 4.4 as printed, including the two further sufficient assertions. Conjecture 4.3 has its own determinant conclusion. Conjecture 5.2 combines an outer-class criterion with a separate existence assertion.",
+          "source_statement": "Manju and Sharma, arXiv:2412.03507v2 (9 April 2026), §4.2, p. 20, Conjecture 4.4 under the hypotheses of 4.3. Definition 2.1 on p. 3 and §4 on p. 12 specify the law, innerness and matrix."
+        },
+        "dependencies": "Definition 2.1, §4 and §4.2 fix the data. The Lean target uses Mathlib’s integral power basis, left multiplication matrix and classical adjugate. The formal disproof uses the fixed TrureTuring module recompiled against the frozen target.",
+        "domains": "Natural p,k,u,v,e,m, rational cyclotomic number fields, their actual integer rings, integer-algebra endomorphisms, integer-linear maps, and rational and integral columns on Fin pb.dim.",
+        "evidence": {
+          "audit_sha256": "44c4542424385b3c952bfbfcacbec3d2deaa79a42a99eb9b96f3f4c531a1c991",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb44aa75f05d826273380070b2c818352308c9f23e80503a895a2c029aa46859"
+        },
+        "nonvacuity": "The integral power basis exists for every source root. The fourth cyclotomic ring with u=1, v=3, e=1, m=1 admits identity and conjugation and the imaginary-coordinate derivation used in the checked counterexample.",
+        "preparer": "site-publication-18e52acadc4888bc22ecd040b113532493ec45ab",
+        "reviewer": "site-review-AccV09x22mvaRCvEJ7NiKCAYVrvp5cRV5hfoyM2cRrI",
+        "source_sha256": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76",
+        "target_digest": "17db4c83fee367a7349d0323916019d000547a409223d58f1e6e86ec26f47ad1"
+      },
       "source": {
         "authors": [
           "Praveen Manju",
@@ -35,7 +59,7 @@
         "revision": "18e52acadc4888bc22ecd040b113532493ec45ab",
         "sha256": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "17db4c83fee367a7349d0323916019d000547a409223d58f1e6e86ec26f47ad1"
     }
   }
