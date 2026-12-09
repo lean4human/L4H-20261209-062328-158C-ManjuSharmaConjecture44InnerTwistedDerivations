@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any prime, $k$ a nonnegative integer with $k\\ne 1$, and $n=p^k\\ge 3$.",
+      "id": "prime-power-domain",
+      "lean_fragment": "  ∀ (p k : ℕ), p.Prime → k ≠ 1 → 3 ≤ p ^ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take a primitive $n$-th root of unity $\\zeta$, the cyclotomic field $K=\\mathbb{Q}(\\zeta)$ and its ring of integers $\\mathcal O_K=\\mathbb{Z}[\\zeta]$. Set $N=p^{k-1}(p-1)$ and use the ordered integral basis $(1,\\zeta,\\ldots,\\zeta^{N-1})$.",
+      "id": "cyclotomic-ring-and-power-basis",
+      "lean_fragment": "  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {p ^ k} ℚ K]\n    [NeZero (p ^ k)] (ζ : K) (hζ : IsPrimitiveRoot ζ (p ^ k)),\n  let O := NumberField.RingOfIntegers K\n  let z := hζ.toInteger\n  ∀ (pb : PowerBasis ℤ O), pb.gen = z → pb.dim = p ^ (k - 1) * (p - 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\sigma,\\tau$ be distinct nonzero $\\mathbb{Z}$-algebra endomorphisms of $\\mathcal O_K$, with $\\sigma(\\zeta)=\\zeta^u$ and $\\tau(\\zeta)=\\zeta^v$. The distinct exponents satisfy $0\\le u,v<n$ and $\\gcd(u,n)=\\gcd(v,n)=1$.",
+      "id": "distinct-twists",
+      "lean_fragment": "  ∀ (σ τ : O →ₐ[ℤ] O), σ ≠ τ →\n  ∀ (u v e m : ℕ),\n    u < p ^ k → v < p ^ k → Nat.Coprime u (p ^ k) → Nat.Coprime v (p ^ k) →\n    u ≠ v → σ z = z ^ u → τ z = z ^ v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "As in the hypotheses of Conjecture 4.3, let $v-u=p^{e_1}m$ with $e_1\\ge 0$, $m>0$, and $p\\nmid m$, where $e_1,m$ are integers.",
+      "id": "ordered-prime-power-difference",
+      "lean_fragment": "0 < m → ¬ p ∣ m →\n    v = u + p ^ e * m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $D\\colon\\mathcal O_K\\to\\mathcal O_K$ be $\\mathbb{Z}$-linear and satisfy $D(xy)=D(x)\\tau(y)+\\sigma(x)D(y)$ for every $x,y\\in\\mathcal O_K$.",
+      "id": "twisted-derivation",
+      "lean_fragment": "  ∀ (D : O →ₗ[ℤ] O), (∀ x y, D (x * y) = D x * τ y + σ x * D y) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Call $D$ inner if there is $\\gamma\\in\\mathcal O_K$ such that $D(x)=\\gamma\\tau(x)-\\sigma(x)\\gamma$ for every $x\\in\\mathcal O_K$.",
+      "id": "integral-innerness",
+      "lean_fragment": "  let inner := ∃ γ : O, ∀ x : O, D x = γ * τ x - σ x * γ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the given basis let $A=(a_{ij})$ be the matrix of multiplication by $\\tau(\\zeta)-\\sigma(\\zeta)$, so its $j$-th column gives the coordinates of $\\zeta^j(\\tau(\\zeta)-\\sigma(\\zeta))$. Define $C=(c_i)_{i=0}^{N-1}$ as the coordinate column of $D(\\zeta)$ in the same basis.",
+      "id": "multiplication-matrix-and-coordinate-column",
+      "lean_fragment": "  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  let C := fun i => pb.basis.repr (D z) i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $D$ is inner if and only if $p^{-e_1}\\operatorname{adj}(A)C\\in\\mathbb{Z}^{N}$.\n2. If $p^{e_1}\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.\n3. If $p\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.\n\nHere $\\operatorname{adj}(A)$ is the classical adjugate, and the first test uses the literal printed denominator $p^{e_1}$.",
+      "id": "printed-adjugate-biconditional",
+      "lean_fragment": "  let integralTest := ∃ X : Fin pb.dim → ℤ, ∀ i,\n    ((p : ℚ) ^ e)⁻¹ *\n      Matrix.mulVec (A.adjugate.map (Int.castRingHom ℚ)) (fun j => (C j : ℚ)) i =\n        (X i : ℚ)\n  (inner ↔ integralTest) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. If $p^{e_1}\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.",
+      "id": "prime-power-divisibility",
+      "lean_fragment": "    ((∀ i, (p : ℤ) ^ e ∣ C i) → inner) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. If $p\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.",
+      "id": "prime-divisibility",
+      "lean_fragment": "    ((∀ i, (p : ℤ) ∣ C i) → inner)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-18e52acadc4888bc22ecd040b113532493ec45ab",
+  "reading": {
+    "en": {
+      "contribution": "The target preserves the literal p^e denominator, the full innerness equivalence, and both coordinate divisibility implications over the actual cyclotomic integer ring.",
+      "credit": "Praveen Manju and Rajendra Kumar Sharma posed Conjecture 4.4 in Twisted Derivations in Algebraic Number Fields, arXiv:2412.03507v2, §4.2, p. 20. The fixed TrureTuring theorem refutes the conjunction through the equivalence.",
+      "motivation": "Lemma 2.12 reduces integral innerness to an equation at the primitive root. The conjecture supplies a coordinate criterion and two divisibility conditions for that equation to have an integral solution.",
+      "statement": "Under the assumptions below, Manju and Sharma conjecture that the following three assertions hold for every choice of the data.\n\n1. $D$ is inner if and only if $p^{-e_1}\\operatorname{adj}(A)C\\in\\mathbb{Z}^{N}$.\n2. If $p^{e_1}\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.\n3. If $p\\mid c_i$ for every $0\\le i<N$, then $D$ is inner.\n\nHere $\\operatorname{adj}(A)$ is the classical adjugate, and the first test uses the literal printed denominator $p^{e_1}$.",
+      "title": "Manju–Sharma Conjecture 4.4 on inner twisted derivations in prime-power cyclotomic integer rings"
+    },
+    "zh": {
+      "contribution": "冻结目标在实际分圆整数环上保留原文分母 p^e、完整的内性双向判据以及两条关于所有坐标的整除蕴含。",
+      "credit": "Praveen Manju 与 Rajendra Kumar Sharma 在 arXiv:2412.03507v2 的第 20 页第 4.2 节提出猜想 4.4。固定版本的 TrureTuring 定理通过双向判据的充分方向否证整个合取。",
+      "motivation": "原文引理 2.12 将内性归约为本原单位根处的方程。猜想用坐标判据和两条整除条件刻画或保证该方程有整数环中的解。",
+      "statement": "在以下假设下，Manju 和 Sharma 猜想每组满足条件的数据均具有下列三条性质。\n\n1. $D$ 是内扭导子，当且仅当 $p^{-e_1}\\operatorname{adj}(A)C\\in\\mathbb{Z}^{N}$。\n2. 如果每个 $0\\le i<N$ 均满足 $p^{e_1}\\mid c_i$，则 $D$ 是内扭导子。\n3. 如果每个 $0\\le i<N$ 均满足 $p\\mid c_i$，则 $D$ 是内扭导子。\n\n这里 $\\operatorname{adj}(A)$ 为经典伴随矩阵，第一条判据的分母按原文取 $p^{e_1}$。",
+      "title": "Manju–Sharma 关于素数幂分圆整数环中内扭导子的猜想 4.4"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-062328-158C-ManjuSharmaConjecture44InnerTwistedDerivations",
+  "review_scope": {
+    "boundary_cases": "The conductor bound excludes k=0, and k=1 is explicitly excluded. The source includes p=2 and positive ordered differences. The test at e=0 divides by one, and the prime-divisibility condition still uses p.",
+    "correspondence": {
+      "conclusion": "The conjunction asserts innerness iff the coordinate vector p^(−e) adj(A) C is integral, innerness if every coordinate of C is divisible by p^e, and innerness if every coordinate of C is divisible by p.",
+      "correspondence": "The canonical integral basis realizes the field and root data. Every permitted PowerBasis has the stated powers. Multiplication columns and coordinate extraction give the source A and C, and the rational vector equals an integer vector coordinatewise exactly when the printed test holds.",
+      "definitions": "Use the integer ring of the cyclotomic field and the ordered integral powers of its primitive root. A represents multiplication by τ(ζ)−σ(ζ), C represents D(ζ), and innerness requires a single algebraic integer witness for the all-input equation.",
+      "hypotheses": "For every prime p and k ≠ 1 with n=p^k≥3, choose the primitive root and distinct integer-algebra endomorphisms with unit representatives u,v below n. Require v−u=p^e m with m positive and prime to p. D obeys the twisted Leibniz law and is integer-linear.",
+      "reviewer": "site-review-AccV09x22mvaRCvEJ7NiKCAYVrvp5cRV5hfoyM2cRrI",
+      "scope": "The registration is Conjecture 4.4 as printed, including the two further sufficient assertions. Conjecture 4.3 has its own determinant conclusion. Conjecture 5.2 combines an outer-class criterion with a separate existence assertion.",
+      "source_statement": "Manju and Sharma, arXiv:2412.03507v2 (9 April 2026), §4.2, p. 20, Conjecture 4.4 under the hypotheses of 4.3. Definition 2.1 on p. 3 and §4 on p. 12 specify the law, innerness and matrix."
+    },
+    "dependencies": "Definition 2.1, §4 and §4.2 fix the data. The Lean target uses Mathlib’s integral power basis, left multiplication matrix and classical adjugate. The formal disproof uses the fixed TrureTuring module recompiled against the frozen target.",
+    "domains": "Natural p,k,u,v,e,m, rational cyclotomic number fields, their actual integer rings, integer-algebra endomorphisms, integer-linear maps, and rational and integral columns on Fin pb.dim.",
+    "nonvacuity": "The integral power basis exists for every source root. The fourth cyclotomic ring with u=1, v=3, e=1, m=1 admits identity and conjugation and the imaginary-coordinate derivation used in the checked counterexample.",
+    "preparer": "site-publication-18e52acadc4888bc22ecd040b113532493ec45ab",
+    "reviewer": "site-review-AccV09x22mvaRCvEJ7NiKCAYVrvp5cRV5hfoyM2cRrI",
+    "source_sha256": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76",
+    "target_digest": "17db4c83fee367a7349d0323916019d000547a409223d58f1e6e86ec26f47ad1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Praveen Manju",
+      "Rajendra Kumar Sharma"
+    ],
+    "locator": "arXiv:2412.03507v2, §4.2, Conjecture 4.4 and the hypotheses of Conjecture 4.3 (p. 20). See §4 (p. 12) for the matrix and Definition 2.1 (p. 3) for innerness.",
+    "path": "README.md",
+    "prior_credit": "Praveen Manju and Rajendra Kumar Sharma proposed Conjecture 4.4. Their Lemma 2.12 reduces integral innerness to the equation on the generator. TrureTuring formally refutes the full printed conjecture through the biconditional in D5.S3.Arith.TwistedDerivations.ManjuSharmaConjectureFourFour.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "18e52acadc4888bc22ecd040b113532493ec45ab",
+    "sha256": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76"
+  },
+  "source_digest": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76",
+  "sources": {
+    "README.md": {
+      "sha256": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.NumberField.Cyclotomic.Basic\nimport Mathlib.LinearAlgebra.Matrix.Adjugate\nimport Mathlib.LinearAlgebra.Matrix.ToLin\n\n/-- Manju–Sharma, arXiv:2412.03507v2, Conjecture 4.4, with the hypotheses of 4.3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p k : ℕ), p.Prime → k ≠ 1 → 3 ≤ p ^ k →\n  ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {p ^ k} ℚ K]\n    [NeZero (p ^ k)] (ζ : K) (hζ : IsPrimitiveRoot ζ (p ^ k)),\n  let O := NumberField.RingOfIntegers K\n  let z := hζ.toInteger\n  ∀ (pb : PowerBasis ℤ O), pb.gen = z → pb.dim = p ^ (k - 1) * (p - 1) →\n  ∀ (σ τ : O →ₐ[ℤ] O), σ ≠ τ →\n  ∀ (u v e m : ℕ),\n    u < p ^ k → v < p ^ k → Nat.Coprime u (p ^ k) → Nat.Coprime v (p ^ k) →\n    u ≠ v → σ z = z ^ u → τ z = z ^ v → 0 < m → ¬ p ∣ m →\n    v = u + p ^ e * m →\n  ∀ (D : O →ₗ[ℤ] O), (∀ x y, D (x * y) = D x * τ y + σ x * D y) →\n  let A := Algebra.leftMulMatrix pb.basis (τ z - σ z)\n  let C := fun i => pb.basis.repr (D z) i\n  let inner := ∃ γ : O, ∀ x : O, D x = γ * τ x - σ x * γ\n  let integralTest := ∃ X : Fin pb.dim → ℤ, ∀ i,\n    ((p : ℚ) ^ e)⁻¹ *\n      Matrix.mulVec (A.adjugate.map (Int.castRingHom ℚ)) (fun j => (C j : ℚ)) i =\n        (X i : ℚ)\n  (inner ↔ integralTest) ∧\n    ((∀ i, (p : ℤ) ^ e ∣ C i) → inner) ∧\n    ((∀ i, (p : ℤ) ∣ C i) → inner)\n",
+    "state": "preparing",
+    "target_digest": "17db4c83fee367a7349d0323916019d000547a409223d58f1e6e86ec26f47ad1"
+  },
+  "target_id": "proposition"
+}

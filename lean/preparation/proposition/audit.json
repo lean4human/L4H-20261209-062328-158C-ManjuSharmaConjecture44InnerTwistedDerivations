@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The case p = 2 is included. The smallest conductor allowed by the hypotheses is 4, attained at p = k = 2.",
+      "clause": "prime-power-domain",
+      "conclusion": "Every permitted prime-power conductor is tested for each of the three claims about its derivations.",
+      "definitions": "The natural power p ^ k is the conductor n. Its lower bound encodes the introduction’s n ≥ 3 convention.",
+      "dependencies": "The introduction supplies n ≥ 3, and §4.2 and Conjecture 4.3 on p. 20 supply the prime and exponent domain.",
+      "hypotheses": "Section 4.2 permits any rational prime and excludes k = 1. The conductor bound also excludes k = 0 because p^0 = 1.",
+      "nonvacuity": "The fixed disproof instantiates p = k = 2 with the fourth cyclotomic number field and its primitive root.",
+      "quantifiers": "The claim ranges universally over natural primes p and exponents k, with the same p and k used throughout.",
+      "scope_and_credit": "Manju and Sharma’s §4.2 covers prime powers. The distinct conductor family in §4.1 has an odd-prime hypothesis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree formula uses k ≥ 2, forced by the conductor hypotheses. The conductor is positive, so the required NeZero instance is available.",
+      "clause": "cyclotomic-ring-and-power-basis",
+      "conclusion": "These binders supply the actual integer ring and the same ordered integral coordinates used by the source for multiplication and for D(ζ).",
+      "definitions": "The integral root is hζ.toInteger in RingOfIntegers K. PowerBasis.basis_eq_pow identifies basis vector i with the ith power of that same root.",
+      "dependencies": "Section 4, p. 12, supplies ℤ[ζ] and its coefficient expansion. Section 4.2, p. 20, gives the rank, and Cyclotomic.Basic gives the integral basis.",
+      "hypotheses": "The singleton cyclotomic extension and primitive root encode K = ℚ(ζ). The canonical integral power basis has generator z and dimension φ(p^k) = p^(k−1)(p−1).",
+      "nonvacuity": "Mathlib’s IsPrimitiveRoot.integralPowerBasis and its generator and dimension lemmas give an admissible basis for every allowed root.",
+      "quantifiers": "Lean quantifies over the number field models, their primitive roots and power bases meeting the displayed generator and rank equations.",
+      "scope_and_credit": "The authors’ cyclotomic integer ring is preserved. The Gaussian integer model in the later formal disproof is connected to the actual integer ring by a proved equivalence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 4 the two unit representatives 1 and 3 give the identity and conjugation in the ordering used by Conjecture 4.3.",
+      "clause": "distinct-twists",
+      "conclusion": "The two root images determine the multiplication element τ(z)−σ(z) that enters the criterion.",
+      "definitions": "An integer-algebra endomorphism preserves 1 and the integer scalars. On this nontrivial ring it is nonzero, and the power generator determines it.",
+      "dependencies": "The opening paragraph of §4, p. 12, gives the ordered pair and U(n). Definition 2.1 and Remark 2.4, p. 3, give the unital convention.",
+      "hypotheses": "Distinct twists and unit exponents below n match §4. Coprimality with n ≥ 3 rules out the representative zero.",
+      "nonvacuity": "The identity and complex conjugation on the fourth cyclotomic integer ring give distinct admissible unital integer-algebra endomorphisms.",
+      "quantifiers": "The ordered endomorphisms σ and τ and the exponent representatives u and v range over all data satisfying the root-image conditions.",
+      "scope_and_credit": "The two twists are the endomorphisms of the integer ring from the authors’ §4 setup and are shared by all three assertions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero represents an admissible difference prime to p. Since 0 < v−u < p^k, the hypotheses force e < k.",
+      "clause": "ordered-prime-power-difference",
+      "conclusion": "The same exponent e is used for the printed denominator and the first coordinate-divisibility implication.",
+      "definitions": "With positive m, the addition equation is exactly the integer equality v−u = p^e m and makes e the p-adic valuation of the difference.",
+      "dependencies": "Conjecture 4.4 explicitly inherits the hypotheses of Conjecture 4.3 on p. 20. Its antecedents include the positive factorization.",
+      "hypotheses": "The source requires e ≥ 0, m > 0 and p not dividing m. The equality with a positive right-hand side enforces v > u.",
+      "nonvacuity": "The values u = 1, v = 3, p = 2, e = 1 and m = 1 satisfy the ordered factorization with difference 2.",
+      "quantifiers": "The exponent e and cofactor m are quantified over the natural numbers for each permitted pair of exponents u and v.",
+      "scope_and_credit": "Conjecture 4.3 gives a separate determinant conclusion. The present source scope imports the hypotheses of that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero map satisfies the law for every allowed pair of twists. Since both twists preserve 1, applying the law at 1 forces D(1)=0.",
+      "clause": "twisted-derivation",
+      "conclusion": "Every such D supplies an integral value at the root and is in the scope of the three conjectured tests.",
+      "definitions": "The type O →ₗ[ℤ] O packages additivity and integer homogeneity. The displayed identity is the twisted Leibniz rule with τ on y and σ on x.",
+      "dependencies": "Definition 2.1, p. 3, specifies linearity and the exact two summands. Conjecture 4.4 specializes both domain and codomain to O_K.",
+      "hypotheses": "The map takes values in the same cyclotomic integer ring, and the law is imposed for every x and y with the fixed twists.",
+      "nonvacuity": "For n = 4, the map a+bζ ↦ b is integral-linear and gives ad+bc on a product with c+dζ, equal to b(c−dζ)+(a+bζ)d.",
+      "quantifiers": "Each integer-linear endomorphism of the additive module O is tested if its product law holds for all ordered pairs x,y in O.",
+      "scope_and_credit": "The authors define the law and pose the conjecture. The fixed TrureTuring construction proves this law on all inputs for its counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero derivation has witness γ=0. For the fourth cyclotomic counterexample a root evaluation already forces an impossible integral coordinate.",
+      "clause": "integral-innerness",
+      "conclusion": "This integral existence predicate is the left side of the first assertion and the conclusion of both sufficient assertions.",
+      "definitions": "The two ring products γτ(x) and σ(x)γ and their difference have the order and sign of Definition 2.1.",
+      "dependencies": "Definition 2.1 gives the all-input equation on p. 3. Lemma 2.12 explains the reduction to testing the root in a power basis.",
+      "hypotheses": "The witness is an algebraic integer in RingOfIntegers K. The equality is evaluated with the same twists used in the product law.",
+      "nonvacuity": "If γ=a+bζ for the fourth cyclotomic example, evaluation at ζ would require 1=2b−2aζ and hence 1=2b in ℤ.",
+      "quantifiers": "There is one witness γ in O for the fixed D and twists, and the witness must satisfy the equality for every x in O.",
+      "scope_and_credit": "The innerness predicate is due to the cited source. The parity obstruction for the selected derivation is checked by the pinned TrureTuring module.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=4 the operator sends 1 to −2ζ and ζ to 2. This fixes the matrix sign from §4 even though Table 3 displays its negative for this row.",
+      "clause": "multiplication-matrix-and-coordinate-column",
+      "conclusion": "Linearity gives AX as the coordinate vector of γ(τ(z)−σ(z)) when X is the coordinate vector of γ, matching the source construction.",
+      "definitions": "The entry in row i and column j of leftMulMatrix is the ith coefficient of (τ(z)−σ(z))z^j. The map repr extracts the ith coefficient of D(z).",
+      "dependencies": "Section 4, p. 12, defines AX=C by coefficient expansion. Mathlib’s leftMulMatrix_eq_repr_mul identifies the columns directly.",
+      "hypotheses": "PowerBasis.basis_eq_pow and the rank equation identify both coordinate systems with the ordered integral powers in §4.",
+      "nonvacuity": "For the fourth cyclotomic derivation with D(ζ)=1, the actual matrix is ((0,2),(−2,0)) and the coordinate column is (1,0).",
+      "quantifiers": "The fixed twists, basis and derivation determine A and C for every admissible instance. Indices i and j range over all basis coordinates.",
+      "scope_and_credit": "The construction of A and C is from Manju and Sharma. Replacing A by its negative multiplies the adjugate by (−1)^(N−1), preserving the integer-vector test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When e=0 the denominator equals one and the adjugate column is integral by construction. At n=4 and e=1 the denominator is two.",
+      "clause": "printed-adjugate-biconditional",
+      "conclusion": "The first conjunct keeps both directions of the authors’ claimed equivalence and uses the literal denominator in Conjecture 4.4.",
+      "definitions": "Lean forms the integer adjugate, casts its entries and C into ℚ, multiplies the matrix by C, and scales all coordinates by the rational inverse of p^e.",
+      "dependencies": "Conjecture 4.4, p. 20, prints the adjugate formula. Mathlib’s Matrix.adjugate and Matrix.mulVec implement it in the designated basis.",
+      "hypotheses": "Primality gives p>0, so the rational inverse represents division by the literal printed denominator p^e. N and the matrix are the ones fixed by the hypotheses.",
+      "nonvacuity": "For n=4 with σ the identity, τ conjugation and D(ζ)=1, the printed column is (0,1). The same D cannot be inner by the parity obstruction.",
+      "quantifiers": "For each admissible D, the biconditional compares innerness with existence of an integer vector X matching every coordinate of the rational expression.",
+      "scope_and_credit": "Manju and Sharma pose the printed equivalence. The fixed TrureTuring result disproves its sufficient direction, which refutes the full conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e=0 every integer is divisible by p^0=1, exactly as the printed antecedent requires.",
+      "clause": "prime-power-divisibility",
+      "conclusion": "If all the divisibilities hold, the conclusion is innerness in the same ring of integers.",
+      "definitions": "The divisor (p : ℤ)^e uses the exponent inherited from v−u. The integer coordinate C i is the coefficient of z^i.",
+      "dependencies": "The sentence beginning “In particular” in Conjecture 4.4, p. 20, provides the power-divisibility antecedent.",
+      "hypotheses": "This is a separate implication with all coordinate divisibilities collected into its antecedent.",
+      "nonvacuity": "The zero coordinate column satisfies the hypothesis for every permitted pair. The n=4 counterexample has first coordinate 1 and e=1.",
+      "quantifiers": "The antecedent requires the integer divisibility condition for every coordinate i of this same derivation.",
+      "scope_and_credit": "This implication is retained as the authors’ second assertion. Its antecedent is false for the specific TrureTuring counterexample.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At e=1 the two divisibility antecedents coincide. At e=0 the prime-divisibility antecedent still requires division by p.",
+      "clause": "prime-divisibility",
+      "conclusion": "The final conjunct concludes the same integral-innerness predicate on the same fixed D.",
+      "definitions": "Integer divisibility by p is exactly the coordinate condition in the final sentence of Conjecture 4.4.",
+      "dependencies": "The sentence beginning “In fact” in Conjecture 4.4, p. 20, explicitly gives the prime-divisibility implication.",
+      "hypotheses": "The independent sufficient hypothesis requires p to divide each coordinate of D(z) in the same ordered integral power basis.",
+      "nonvacuity": "The zero derivation satisfies the antecedent, and the fourth cyclotomic derivation used in the disproof has c₀=1, so its antecedent fails there.",
+      "quantifiers": "The antecedent quantifies over every coefficient for the fixed D and the same prime that defines the conductor.",
+      "scope_and_credit": "The implication is the authors’ third assertion. Its separate truth value is outside the claim established by the cited counterexample.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb44aa75f05d826273380070b2c818352308c9f23e80503a895a2c029aa46859",
+  "repository": "lean4human/L4H-20261209-062328-158C-ManjuSharmaConjecture44InnerTwistedDerivations",
+  "reviewer_operation": "site-review-AccV09x22mvaRCvEJ7NiKCAYVrvp5cRV5hfoyM2cRrI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first page of the fixed PDF identifies Praveen Manju and Rajendra Kumar Sharma and dates v2 to 9 April 2026. Definition 2.1 supplies the twisted law and integral witness. Section 4 supplies the ring, unit exponents and matrix via coefficient expansion. Conjecture 4.3 on p. 20 supplies the positive difference factorization, and its determinant formula is its own conclusion. Conjecture 4.4 on the same page contains exactly the equivalence with p^e as printed and the two added sufficient clauses. The frozen target preserves all three, with a canonical integral power basis available for every admissible primitive root. Table 3 reports computations and displays the opposite matrix sign at n=4. The defining operator fixes the sign, and changing that sign preserves the integer-vector condition. The independent Lean replay checks a counterexample on the actual fourth cyclotomic integer ring and confirms definitional equality with the fixed upstream claim.",
+  "source_digest": "bb937d5b8a22e123841c91f4f88e939359b1c30e5b6bc5299a90933798b9cf76",
+  "target_id": "proposition"
+}
